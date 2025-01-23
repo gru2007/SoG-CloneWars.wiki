@@ -1,4 +1,4 @@
-This is an automatically generated listing of the Lua map scripting API for version Alpha-300 of OpenRA.
+This is an automatically generated listing of the Lua map scripting API for version Alpha-310 of OpenRA.
 
 OpenRA allows custom maps and missions to be scripted using Lua 5.1.
 These scripts run in a sandbox that prevents access to unsafe functions (e.g. OS or file access), and limits the memory and CPU usage of the scripts.
@@ -220,7 +220,7 @@ For a basic guide about map scripts see the [`Map Scripting` wiki page](https://
 | **void OnAllRemovedFromWorld(Actor[] actors, LuaFunction func)** | Call a function when all of the actors in a group have been removed from the world. The callback function will be called as func(). |
 | **void OnAnyKilled(Actor[] actors, LuaFunction func)** | Call a function when one of the actors in a group is killed. The callback function will be called as func(killed: actor). |
 | **void OnAnyProduction(LuaFunction func)** | Call a function when any actor produces another actor. The callback function will be called as func(producer: actor, produced: actor, productionType: string). |
-| **void OnCapture(Actor actors, LuaFunction func)** | Call a function when this actor is captured. The callback function will be called as func(self: actor, captor: actor, oldOwner: player, newOwner: player). |       
+| **void OnCapture(Actor actors, LuaFunction func)** | Call a function when this actor is captured. The callback function will be called as func(self: actor, captor: actor, oldOwner: player, newOwner: player). |
 | **void OnDamaged(Actor actor, LuaFunction func)** | Call a function when the actor is damaged. The callback function will be called as func(self: actor, attacker: actor, damage: integer). |
 | **void OnDiscovered(Actor actor, LuaFunction func)** | Call a function when this actor is discovered by an enemy or a player with a Neutral stance. The callback function will be called as func(discovered: actor, discoverer: player). The player actor needs the 'EnemyWatcher' trait. The actors to discover need the 'AnnounceOnSeen' trait. |
 | **int OnEnteredFootprint(CPos[] cells, LuaFunction func)** | Call a function when a ground-based actor enters this cell footprint. Returns the trigger ID for later removal using RemoveFootprintTrigger(id: integer). The callback function will be called as func(a: actor, id: integer). |
@@ -250,8 +250,8 @@ For a basic guide about map scripts see the [`Map Scripting` wiki page](https://
 
 | Function | Description |
 |---------:|-------------|
+| **string GetFluentMessage(string key, LuaTable args = nil)** | Formats a language string for a given string key defined in the language files (*.ftl). Args can be passed to be substituted into the resulting message. |
 | **void SetMissionText(string text, Color? color = nil)** | Displays a text message at the top center of the screen. |
-| **string Translate(string key, LuaTable args = nil)** | Formats a language string for a given string key defined in the language files (*.ftl). Args can be passed to be substituted into the resulting message. |      
 
 ### Utils
 
@@ -341,7 +341,7 @@ For a basic guide about map scripts see the [`Map Scripting` wiki page](https://
 |---------:|-------------|
 | **bool CanGainLevel { get; }** | Returns true if the actor can gain a level.<br />**Requires Trait:** GainsExperience |
 | **int Experience { get; }** | The actor's amount of experience.<br />**Requires Trait:** GainsExperience |
-| **void GiveExperience(int amount, bool silent = False)** | Gives the actor experience. If 'silent' is true, no animation or sound will be played if the actor levels up.<br />**Requires Trait:** GainsExperience |     
+| **void GiveExperience(int amount, bool silent = False)** | Gives the actor experience. If 'silent' is true, no animation or sound will be played if the actor levels up.<br />**Requires Trait:** GainsExperience |
 | **void GiveLevels(int numLevels, bool silent = False)** | Gives the actor level(s). If 'silent' is true, no animation or sound will be played.<br />**Requires Trait:** GainsExperience |
 | **int Level { get; }** | The actor's level.<br />**Requires Trait:** GainsExperience |
 | **int MaxLevel { get; }** | The actor's maximum possible level.<br />**Requires Trait:** GainsExperience |
@@ -353,11 +353,11 @@ For a basic guide about map scripts see the [`Map Scripting` wiki page](https://
 | **bool AcceptsCondition(string condition)** | Check whether this actor accepts a specific external condition.<br />**Requires Trait:** ExternalCondition |
 | **bool AddTag(string tag)** | Add a tag to the actor. Returns true on success, false otherwise (for example the actor may already have the given tag). |
 | **void CallFunc(LuaFunction func)**<br />*Queued Activity* | Run an arbitrary Lua function. |
-| **WPos CenterPosition { get; }** | The actor position in world coordinates. |
+| **WPos CenterPosition { get; }** | The actor position in world coordinates.<br />**Requires Trait:** IOccupySpace |
 | **void Deploy()**<br />*Queued Activity* | Queue a new transformation.<br />**Requires Trait:** Transforms |
 | **void Destroy()**<br />*Queued Activity* | Remove the actor from the game, without triggering any death notification. |
 | **Player EffectiveOwner { get; }** | The effective owner of the actor. |
-| **WAngle Facing { get; }** | The direction that the actor is facing. |
+| **WAngle Facing { get; }** | The direction that the actor is facing.<br />**Requires Trait:** IFacing |
 | **void Flash(Color color, int count = 2, int interval = 2, int delay = 0)** | Render a target flash on the actor. |
 | **int GrantCondition(string condition, int duration = 0)** | Grant an external condition on this actor and return the revocation token.<br />Conditions must be defined on an ExternalConditions trait on the actor.<br />If duration > 0 the condition will be automatically revoked after the defined number of ticks.<br />**Requires Trait:** ExternalCondition |
 | **bool HasProperty(string name)** | Test whether an actor has a specific property. |
@@ -368,7 +368,7 @@ For a basic guide about map scripts see the [`Map Scripting` wiki page](https://
 | **bool IsInWorld { get; set; }** | Specifies whether the actor is in the world. |
 | **bool IsTaggable { get; }** | Specifies whether or not the actor supports 'tags'. |
 | **void Kill(Object damageTypes = nil)** | Kill the actor. damageTypes may be omitted, specified as a string, or as table of strings.<br />**Requires Trait:** IHealth |
-| **CPos Location { get; }** | The actor position in cell coordinates. |
+| **CPos Location { get; }** | The actor position in cell coordinates.<br />**Requires Trait:** IOccupySpace |
 | **int MaxHealth { get; }** | Maximum health of the actor.<br />**Requires Trait:** IHealth |
 | **Player Owner { get; set; }** | The player that owns the actor. |
 | **bool RemoveTag(string tag)** | Remove a tag from the actor. Returns true on success, false otherwise (tag was not present). |
@@ -424,7 +424,7 @@ For a basic guide about map scripts see the [`Map Scripting` wiki page](https://
 | **void ActivateNukePower(CPos target)** | Activate the actor's NukePower.<br />**Requires Trait:** NukePower |
 | **void Chronoshift(LuaTable unitLocationPairs, int duration = 0, bool killCargo = False)** | Chronoshift a group of actors. A duration of 0 will teleport the actors permanently.<br />**Requires Trait:** ChronoshiftPower |
 | **Actor[] TargetAirstrike(WPos target, WAngle? facing = nil)** | Activate the actor's Airstrike Power. Returns the aircraft that will attack.<br />**Requires Trait:** AirstrikePower |
-| **Actor[] TargetParatroopers(WPos target, WAngle? facing = nil)** | Activate the actor's Paratroopers Power. Returns the aircraft that will drop the reinforcements.<br />**Requires Trait:** ParatroopersPower |       
+| **Actor[] TargetParatroopers(WPos target, WAngle? facing = nil)** | Activate the actor's Paratroopers Power. Returns the aircraft that will drop the reinforcements.<br />**Requires Trait:** ParatroopersPower |
 
 ### Transports
 
